@@ -1,116 +1,133 @@
-<!DOCTYPE html>
-<html lang="ru" translate="no">
-<head>
-    <meta charset="UTF-8">
-    <meta name="google" content="notranslate">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAMIE | Городское бистро в Москве</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide-img');
+const dots = document.querySelectorAll('.dot');
 
-    <header>
-        <div class="logo">MAMIE</div>
-        <nav>
-            <a href="#about">О нас</a>
-            <a href="#menu">Меню</a>
-            <a href="#booking">Бронь</a>
-            <a href="#reviews">Отзывы</a>
-        </nav>
-    </header>
+function showSlide(index) {
+    if (slides.length === 0) return;
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    currentSlide = index;
+}
 
-    <div class="main-container">
-        
-        <div id="about" class="content-section">
-            <h2>О бистро</h2>
-            <div class="slider-box">
-                <img class="slide-img active" src="photo1.jpg" alt="Интерьер MAMIE 1">
-                <img class="slide-img" src="photo2.jpg" alt="Интерьер MAMIE 2">
-                <img class="slide-img" src="photo3.jpg" alt="Интерьер MAMIE 3">
-                <button type="button" class="slider-arrow prev" onclick="changeSlide(-1)">❮</button>
-                <button type="button" class="slider-arrow next" onclick="changeSlide(1)">❯</button>
-                <div class="slider-dots">
-                    <span class="dot active" onclick="goToSlide(0)"></span>
-                    <span class="dot" onclick="goToSlide(1)"></span>
-                    <span class="dot" onclick="goToSlide(2)"></span>
-                </div>
-            </div>
-            <p>Ресторан Mamie — это аутентичное парижское бистро, оформленное в стиле французского прованса. Гости отмечают стильный интерьер с множеством деталей, приятную музыку и свет, а также уютную атмосферу, которая располагает к расслабленному вечеру.</p>
-            <p>📍 <b>Адрес:</b> Москва, Большая Никитская ул., 14<
-            <b>Время работы:</b> Ежедневно с 8:00 до 00:00</p>
-        </div>
+function changeSlide(step) {
+    showSlide((currentSlide + step + slides.length) % slides.length);
+}
 
-        <div id="menu" class="content-section">
-            <h2>Меню Бистро</h2>
-            <p class="muted-hint">Нажмите на фото меню, чтобы открыть его на весь экран и приблизить позиции:</p>
-            <img class="site-photo" src="menu.jpg" alt="Меню бистро MAMIE" onclick="openMenuLightbox()">
-            <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" class="btn-yandex">Заказать в Яндекс Еда</a>
-        </div>
+function goToSlide(index) {
+    showSlide(index);
+}
 
-        <div id="booking" class="content-section">
-            <h2>Забронировать столик</h2>
-            <p class="muted-hint">Забронируйте онлайн или в наших мессенджерах</p>
-            <div class="card-box">
-                <input type="text" id="book-name" class="form-input" placeholder="Ваше имя">
-                <input type="tel" id="book-phone" class="form-input" placeholder="Номер телефона (+7...)">
-                <div class="form-row">
-                    <input type="date" id="book-date" class="form-input">
-                    <input type="time" id="book-time" class="form-input">
-                </div>
-                <select id="book-guests" class="form-select">
-                    <option value="" disabled selected>Выберите количество гостей</option>
-                    <option value="1 гость">1 гость</option>
-                    <option value="2 гостя">2 гостя</option>
-                    <option value="3 гостя">3 гостя</option>
-                    <option value="4 гостя">4 гостя</option>
-                    <option value="5 гостей">5 гостей</option>
-                    <option value="6 гостей">6 гостей</option>
-                    <option value="Компания от 7 человек">Компания от 7 человек</option>
-                </select>
-                <button type="button" class="btn-navy" onclick="bookOnline()">Забронировать</button>
-                <div class="booking-hint">* После нажатия «Забронировать» сформируется готовая заявка и откроется чат с менеджером бистро для мгновенного подтверждения стола.</div>
-                <div class="messenger-buttons">
-                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-tg">Telegram</a>
-                    <a href="https://wa.me" target="
+if (slides.length > 1) {
+    setInterval(() => changeSlide(1), 5000);
+}
+
+function openMenuLightbox() {
+    document.getElementById('menu-lightbox').style.display = 'block';
+}
+
+function closeMenuLightbox() {
+    document.getElementById('menu-lightbox').style.display = 'none';
+}
+
+function bookOnline() {
+    const name = document.getElementById('book-name').value.trim();
+    const phone = document.getElementById('book-phone').value.trim();
+    const date = document.getElementById('book-date').value;
+    const time = document.getElementById('book-time').value;
+    const guests = document.getElementById('book-guests').value;
+
+    if (!name || !phone || !date || !time || !guests) {
+        alert('Пожалуйста, заполните имя, телефон, дату, время и количество гостей.');
+        return;
+    }
+
+    const message = `Здравствуйте! Хочу забронировать столик в бистро MAMIE.\nИмя: ${name}\nТелефон: ${phone}\nДата: ${date}\nВремя: ${time}\nКоличество гостей: ${guests}`;
+    window.open(`https://t.me{encodeURIComponent(message)}`, '_blank');
+}
+
+const initialReviews = [
+    { name: 'Екатерина Б.', stars: '★★★★★', text: 'Очаровательное место! Луковый суп просто изумительный, а интерьер французского прованса влюбляет в себя с первой минуты. Обслуживание на высшем уровне.' },
+    { name: 'Александр М.', stars: '★★★★★', text: 'Один из лучших ресторанов на Большой Никитской. Антрекот с перечным соусом и тартар выше всяких похвал, очень правильная винная карта.' },
+    { name: 'Мария К.', stars: '★★★★★', text: 'Приходили на утренний завтрак — бриошь с крабом и кофе невероятные! Атмосфера уютного загородного дома во Франции прямо в центре Москвы.' },
+    { name: 'Дмитрий В.', stars: '★★★★★', text: 'Очень стильный интерьер с винтажной мебелью и потолком из старых досок. Приятный приглушённый свет вечером, идеально для свидания.' },
+    { name: 'Анна Соколова', stars: '★★★★★', text: 'Утка из печи тает во рту! Официанты прекрасно разбираются в меню и помогают подобрать вино под каждое блюдо.' },
+    { name: 'Игорь Лебедев', stars: '★★★★☆', text: 'Вкусная еда и отличная музыка, но вечером в пятницу очень плотная посадка — столик лучше бронировать сильно заранее.' },
+    { name: 'Ольга Т.', stars: '★★★★★', text: 'Обожаю Mamie за стабильность качества. Артишоки с рукколой и говяжий язык с соусом тоннато — мои фавориты уже не первый год.' },
+    { name: 'Сергей Г.', stars: '★★★★★', text: 'Заходили на бранч в выходной. Взбитый топлёный творог с сорбетом и свежая выпечка просто восторг. Обязательно вернёмся.' },
+    { name: 'Виктория П.', stars: '★★★★★', text: 'Чувствуешь себя как в маленьком парижском бистро. Очень душевный персонал, встретили с улыбкой, всё приносили вовремя.' },
+    { name: 'Максим Орлов', stars: '★★★★★', text: 'Прекрасная открытая кухня и аромат свежей выпечки. Паста и десерты на высшем уровне, заслуженная награда «Хорошее место».' },
+    { name: 'Наталья Б.', stars: '★★★★★', text: 'Отмечали здесь день рождения в узком кругу. Всё прошло идеально: от бронирования столика до комплимента от шефа.' },
+    { name: 'Артём К.', stars: '★★★★☆', text: 'Кухня великолепная, порции честные, продукты свежайшие. В пиковые часы бывает шумновато, но для формата бистро это органично.' },
+    { name: 'Елена Романова', stars: '★★★★★', text: 'Лёгкие авторские коктейли и потрясающий луковый суп. Пожалуй, самое атмосферное заведение на всей Большой Никитской.' },
+    { name: 'Кирилл Д.', stars: '★★★★★', text: 'Порадовало, что можно зайти с небольшой собакой — персонал сразу предложил миску с водой. Еда выше всяких похвал!' },
+    { name: 'София
+Telegram – a new era of messaging
+Telegram – a new era of messaging
+telegram.org
 
 
-blank" rel="noopener noreferrer" class="btn-wa">WhatsApp</a>
-                </div>
-            </div>
-        </div>
+.', stars: '★★★★★', text: 'Каждый визит сюда — маленький отпуск в Провансе. Десерты не приторные, сбалансированные, а кофе варят безупречно.' }
+];
 
-        <div id="reviews" class="content-section">
-            <h2>Отзывы гостей</h2>
-            <div class="rating-badge">
-                <div><span class="rating-score">4.8</span> <span class="rating-stars">★★★★★</span></div>
-                <div class="rating-meta">Яндекс Карты • 1 710+ оценок<
-аграда «Хорошее место 2026»</div>
-            </div>
-            <div class="card-box">
-                <h3 class="sub-title">Оставить свой отзыв</h3>
-                <input type="text" id="rev-name" class="form-input" placeholder="Ваше имя">
-                <select id="rev-rating" class="form-select">
-                    <option value="★★★★★">★★★★★ — Отлично (5)</option>
-                    <option value="★★★★☆">★★★★☆ — Хорошо (4)</option>
-                    <option value="★★★☆☆">★★★☆☆ — Нормально (3)</option>
-                    <option value="★★☆☆☆">★★☆☆☆ — Плохо (2)</option>
-                    <option value="★☆☆☆☆">★☆☆☆☆ — Ужасно (1)</option>
-                </select>
-                <textarea id="rev-text" class="form-textarea" rows="3" placeholder="Напишите ваше мнение о кухне и атмосфере..."></textarea>
-                <button type="button" class="btn-navy" onclick="addLocalReview()">Опубликовать отзыв</button>
-            </div>
-            <div id="reviews-list"></div>
-            <button type="button" id="toggle-reviews-btn" class="btn-outline" onclick="toggleReviews()">Показать все 15 отзывов</button>
-        </div>
+let reviewsExpanded = false;
 
-    </div>
+function renderReviews() {
+    const list = document.getElementById('reviews-list');
+    list.innerHTML = '';
+    const visibleList = reviewsExpanded ? initialReviews : initialReviews.slice(0, 4);
 
-    <div id="menu-lightbox" class="lightbox" onclick="closeMenuLightbox()">
-        <span class="lightbox-close">&times;</span>
-        <img src="menu.jpg" alt="Меню MAMIE в полном качестве">
-    </div>
+    visibleList.forEach(rev => {
+        const item = document.createElement('div');
+        item.className = 'review-item';
 
-    <footer>© 2026 MAMIE • Городское бистро в Москве</footer>
-    <script src="script.js"></script>
-</body>
-</html>_
+        const header = document.createElement('div');
+        header.className = 'review-header';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'review-name';
+        nameSpan.textContent = rev.name;
+
+        const starsSpan = document.createElement('span');
+        starsSpan.className = 'review-stars';
+        starsSpan.textContent = rev.stars;
+
+        const textP = document.createElement('p');
+        textP.className = 'review-text';
+        textP.textContent = rev.text;
+
+        header.appendChild(nameSpan);
+        header.appendChild(starsSpan);
+        item.appendChild(header);
+        item.appendChild(textP);
+        list.appendChild(item);
+    });
+}
+
+function toggleReviews() {
+    reviewsExpanded = !reviewsExpanded;
+    document.getElementById('toggle-reviews-btn').textContent = reviewsExpanded ? 'Свернуть отзывы' : `Показать все ${initialReviews.length} отзывов`;
+    renderReviews();
+}
+
+function addLocalReview() {
+    const name = document.getElementById('rev-name').value.trim();
+    const stars = document.getElementById('rev-rating').value;
+    const text = document.getElementById('rev-text').value.trim();
+
+    if (!name || !text) {
+        alert('Пожалуйста, укажите ваше имя и текст отзыва.');
+        return;
+    }
+
+    initialReviews.unshift({ name, stars, text });
+    document.getElementById('rev-name').value = '';
+    document.getElementById('rev-text').value = '';
+    renderReviews();
+}
+
+renderReviews(); Н
+
+
+
+
+
