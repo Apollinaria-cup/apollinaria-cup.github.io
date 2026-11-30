@@ -42,11 +42,11 @@
 
         .main-container { max-width: 600px; margin: 135px auto 40px; padding: 0 20px; box-sizing: border-box; }
 
-        /* Слайдер на 3 фото */
+        /* Слайдер на 3 фото (смена каждые 5 сек) */
         .slider-box {
             position: relative;
             width: 100%;
-            height: 260px;
+            height: 280px;
             border-radius: 10px;
             overflow: hidden;
             margin-bottom: 18px;
@@ -61,13 +61,33 @@
         }
         .slide-img.active {
             display: block;
-            animation: fade 0.5s ease-in-out;
+            animation: fade 0.6s ease-in-out;
         }
         @keyframes fade {
             from { opacity: 0.4; }
             to { opacity: 1; }
         }
+        .slider-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            background: rgba(29, 53, 87, 0.45);
+            padding: 5px 10px;
+            border-radius: 12px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+        .dot.active { background: #ffffff; }
 
+        /* Фото меню без потери качества + увеличение по клику */
         .site-photo {
             width: 100%;
             height: auto;
@@ -76,123 +96,49 @@
             margin-bottom: 20px;
             display: block;
             border: 1px solid rgba(29, 53, 87, 0.15);
+            cursor: zoom-in;
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        /* Полноэкранный просмотр меню */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            overflow: auto;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .lightbox img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .lightbox-close {
+            position: fixed;
+            top: 15px; right: 20px;
+            color: #ffffff;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: rgba(29, 53, 87, 0.8);
+            width: 40px; height: 40px;
+            line-height: 38px;
+            border-radius: 50%;
         }
 
         .content-section {
             background: #ffffff; border-radius: 12px; padding: 25px;
-            margin-bottom: 25px; border: 1px solid rgba(29, 53, 87, 0.15);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
-            box-sizing: border-box;
-            display: block;
-            width: 100%;
-        }
-        .content-section h2 {
-            font-size: 1.4rem; color: #1d3557; margin-top: 0; margin-bottom: 15px;
-            border-left: 3px solid #457b9d; padding-left: 10px;
-        }
-        .content-section p { font-size: 0.95rem; line-height: 1.6; margin: 0 0 12px 0; }
-        .content-section p:last-child { margin-bottom: 0; }
-
-        /* Кнопки */
-        .btn-navy {
-            background-color: #1d3557; color: #ffffff; padding: 13px 25px;
-            border: none; border-radius: 8px; font-weight: bold; font-size: 0.95rem;
-            cursor: pointer; text-decoration: none; display: block;
-            text-align: center; box-sizing: border-box; width: 100%;
-        }
-        .btn-navy:hover { background-color: #457b9d; }
-
-        .btn-yandex {
-            background-color: #fce000; color: #21201f; padding: 14px 25px;
-            border: none; border-radius: 8px; font-weight: bold; font-size: 1rem;
-            cursor: pointer; text-decoration: none; display: block;
-            text-align: center; box-sizing: border-box; width: 100%;
-            box-shadow: 0 4px 10px rgba(252, 224, 0, 0.3);
-        }
-
-        .messenger-buttons {
-            display: flex; 
-            gap: 10px; 
-            margin-top: 12px;
-            width: 100%;
-        }
-        .btn-tg {
-            flex: 1; 
-            background-color: #24A1DE; 
-            color: #ffffff;
 
 
-id="book-guests" class="form-input" placeholder="Количество гостей (например, 2)" min="1" max="20">
-                
-                <div class="messenger-buttons">
-                    <button type="button" class="btn-tg" onclick="sendToMessenger('tg')">Бронь в Telegram</button>
-                    <button type="button" class="btn-wa" onclick="sendToMessenger('wa')">Бронь в WhatsApp</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 4. ОТЗЫВЫ -->
-        <div id="reviews" class="content-section">
-            <h2>Отзывы гостей</h2>
-            
-            <div style="margin-bottom: 20px; background: #faf9f5; padding: 15px; border-radius: 8px; border: 1px solid rgba(29, 53, 87, 0.15);">
-                <h3 style="margin-top:0; color: #1d3557; font-size: 0.95rem; margin-bottom: 10px;">Оставить свой отзыв</h3>
-                <input type="text" id="rev-name" class="form-input" placeholder="Ваше имя">
-                <textarea id="rev-text" class="form-textarea" rows="3" placeholder="Напишите ваше мнение..."></textarea>
-                <button type="button" class="btn-navy" onclick="addLocalReview()" style="padding: 11px; font-size: 0.9rem;">Опубликовать отзыв</button>
-            </div>
-
-            <div id="reviews-list">
-                <div class="review-item">
-                    <div class="review-name">Екатерина Б. ⭐⭐⭐⭐⭐</div>
-                    <p style="margin: 5px 0 0; font-size: 0.9rem; color: #6c757d;">Очаровательное место! Луковый суп просто изумительный, а интерьер влюбляет в себя с первой минуты. Обслуживание на высшем уровне.</p>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <footer>
-        © 2026 MAMIE • Городское бистро в Москве
-    </footer>
-
-    <script>
-
-
-padding: 14px 8px;
-            border: none; 
-            border-radius: 8px; 
-            font-weight: bold;
-            font-size: 0.9rem; 
-            text-align: center; 
-            cursor: pointer;
-            display: block;
-        }
-        .btn-wa {
-            flex: 1; 
-            background-color: #25D366; 
-            color: #ffffff; 
-            padding: 14px 8px;
-            border: none; 
-            border-radius: 8px; 
-            font-weight: bold;
-            font-size: 0.9rem; 
-            text-align: center; 
-            cursor: pointer;
-            display: block;
-        }
-
-        /* Поля ввода */
-        .form-input, .form-textarea {
-            width: 100%; padding: 11px; margin-bottom: 10px; border: 1px solid rgba(29, 53, 87, 0.3);
-            border-radius: 6px; font-family: inherit; font-size: 0.95rem; box-sizing: border-box;
-            background-color: #ffffff;
-        }
-        .form-row { display: flex; gap: 10px; }
-
-        .review-item { border-bottom: 1px solid #edf2f4; padding: 12px 0; }
-        .review-item:last-child { border: none; }
+}
         .review-name { font-weight: bold; color: #1d3557; font-size: 0.95rem; }
+        .review-stars { color: #f4a261; font-size: 0.85rem; }
+        .review-text { margin: 6px 0 0; font-size: 0.9rem; color: #4a4e69; line-height: 1.5; }
 
         footer { text-align: center; padding: 20px; color: #6c757d; font-size: 0.8rem; }
     </style>
@@ -219,35 +165,121 @@ padding: 14px 8px;
                 <img class="slide-img active" src="photo1.jpg" alt="Интерьер MAMIE 1">
                 <img class="slide-img" src="photo2.jpg" alt="Интерьер MAMIE 2">
                 <img class="slide-img" src="photo3.jpg" alt="Интерьер MAMIE 3">
+                <div class="slider-dots">
+                    <span class="dot active" onclick="goToSlide(0)"></span>
+                    <span class="dot" onclick="goToSlide(1)"></span>
+                    <span class="dot" onclick="goToSlide(2)"></span>
+                </div>
             </div>
 
-            <p>Ресторан Mamie — это аутентичное парижское бистро, оформленное в стиле французского прованса. Гости отмечают стильный интерьер с множеством деталей, приятную музыку и свет, а также уютную атмосферу, которая располагает к расслабленному вечеру.</p>
-            <p>📍 <b>Адрес:</b> Москва, Большая Никитская ул., 14<
-            🕒 <b>Время работы:</b> Ежедневно с 8:00 до 00:00</p>
-        </div>
 
-        <!-- 2. МЕНЮ -->
-        <div id="menu" class="content-section">
-            <h2>Меню Бистро</h2>
-            <p style="font-size: 0.85rem; color: #6c757d; margin-bottom: 15px;">Нажмите на фото меню или приблизьте его, чтобы рассмотреть позиции и цены:</p>
-            
-            <img class="site-photo" src="menu.jpg" alt="Меню бистро MAMIE">
+margin-bottom: 25px; border: 1px solid rgba(29, 53, 87, 0.15);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            box-sizing: border-box;
+            display: block;
+            width: 100%;
+        }
+        .content-section h2 {
+            font-size: 1.4rem; color: #1d3557; margin-top: 0; margin-bottom: 15px;
+            border-left: 3px solid #457b9d; padding-left: 10px;
+        }
+        .content-section p { font-size: 0.95rem; line-height: 1.6; margin: 0 0 12px 0; }
+        .content-section p:last-child { margin-bottom: 0; }
 
-            <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" class="btn-yandex">
-                Заказать в Яндекс Еда
-            </a>
-        </div>
+        /* Кнопки */
+        .btn-navy {
+            background-color: #1d3557; color: #ffffff; padding: 13px 25px;
+            border: none; border-radius: 8px; font-weight: bold; font-size: 0.95rem;
+            cursor: pointer; text-decoration: none; display: block;
+            text-align: center; box-sizing: border-box; width: 100%;
+        }
+        .btn-navy:hover { background-color: #457b9d; }
 
-        <!-- 3. БРОНИРОВАНИЕ -->
-        <div id="booking" class="content-section">
-            <h2>Забронировать столик</h2>
-            <p style="color: #6c757d; font-size: 0.9rem; margin-bottom: 15px;">Заполните данные и выберите мессенджер — откроется чат с готовым сообщением для брони:</p>
-            
-            <div style="background: #faf9f5; padding: 15px; border-radius: 8px; border: 1px solid rgba(29, 53, 87, 0.15);">
-                <input type="text" id="book-name" class="form-input" placeholder="Ваше имя">
-                <input type="tel" id="book-phone" class="form-input" placeholder="Номер телефона (+7...)">
-                <div class="form-row">
-                    <input type="date" id="book-date" class="form-input">
-                    <input type="time" id="book-time" class="form-input">
-                </div>
-                <input type="number"
+        .btn-outline {
+            background-color: transparent; color: #1d3557; padding: 11px 20px;
+            border: 1px solid #1d3557; border-radius: 8px; font-weight: bold; font-size: 0.9rem;
+            cursor: pointer; display: block; width: 100%; margin-top: 15px;
+        }
+        .btn-outline:hover { background-color: #edf2f4; }
+
+        .btn-yandex {
+            background-color: #fce000; color: #21201f; padding: 14px 25px;
+            border: none; border-radius: 8px; font-weight: bold; font-size: 1rem;
+            cursor: pointer; text-decoration: none; display: block;
+            text-align: center; box-sizing: border-box; width: 100%;
+            box-shadow: 0 4px 10px rgba(252, 224, 0, 0.3);
+        }
+
+        .messenger-buttons {
+            display: flex; 
+            gap: 10px; 
+            margin-top: 12px;
+            width: 100%;
+        }
+        .btn-tg {
+            flex: 1; 
+            background-color: #24A1DE; 
+            color: #ffffff; 
+            padding: 13px 8px;
+            border: none; 
+            border-radius: 8px; 
+            font-weight: bold;
+            font-size: 0.9rem; 
+            text-align: center; 
+            text-decoration: none;
+            cursor: pointer;
+            display: block;
+        }
+        .btn-wa {
+            flex: 1; 
+            background-color: #25D366; 
+            color: #ffffff; 
+            padding: 13px 8px;
+            border: none; 
+            border-radius: 8px; 
+            font-weight: bold;
+            font-size: 0.9rem; 
+            text-align: center; 
+            text-decoration: none;
+            cursor: pointer;
+            display: block;
+        }
+
+        /* Поля ввода */
+        .form-input, .form-textarea, .form-select {
+            width: 100%; padding: 11px; margin-bottom: 10px; border: 1px solid rgba(29, 53, 87, 0.3);
+            border-radius: 6px; font-family: inherit; font-size: 0.95rem; box-sizing: border-box;
+            background-color: #ffffff; color: #2b2d42;
+        }
+        .form-row { display: flex; gap: 10px; }
+
+        .booking-hint {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        /* Рейтинг и отзывы */
+        .rating-badge {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #faf9f5;
+            border: 1px solid rgba(29, 53, 87, 0.15);
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 18px;
+        }
+        .rating-score {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #1d3557;
+        }
+        .rating-stars { color: #f4a261; letter-spacing: 2px; font-size: 1.1rem; }
+        .rating-meta { font-size: 0.8rem; color: #6c757d; text-align: right; }
+
+        .review-item { border-bottom: 1px solid #edf2f4; padding: 14px 0; }
+        .review-item:last-child { border: none; }
+        .review-item.hidden-review { display: none; }
+        .review-header { display: flex; justify-content: space-between; align-items: center;
