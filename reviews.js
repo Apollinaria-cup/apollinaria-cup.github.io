@@ -28,6 +28,7 @@ function drawReviews() {
     var total = isAllShown ? allReviews.length : 4;
     for (var i = 0; i < total; i++) {
         var r = allReviews.at(i);
+        if (!r) continue;
         var item = document.createElement("div");
         item.className = "review-item";
         item.innerHTML = '<div class="review-header"><span class="review-name"></span><span class="review-stars"></span></div><p class="review-text"></p>';
@@ -45,21 +46,22 @@ function toggleReviews() {
 }
 
 function loadCloudReviews() {
-    if (GOOGLE_SCRIPT_URL.indexOf("http") !== 0) return;
     fetch(GOOGLE_SCRIPT_URL)
         .then(function(res) { return res.json(); })
         .then(function(cloudData) {
-            allReviews = cloudData.concat(baseReviews);
-            drawReviews();
+            if (Array.isArray(cloudData)) {
+                allReviews = cloudData.concat(baseReviews);
+                drawReviews();
+            }
         })
         .catch(function() {});
-}
+Google
+Google
+www.google.com
 
-function addLocalReview() {
-    var
 
-
-= document.getElementById("rev-name").value.trim();
+addLocalReview() {
+    var name = document.getElementById("rev-name").value.trim();
     var stars = document.getElementById("rev-rating").value;
     var text = document.getElementById("rev-text").value.trim();
     if (!name || !text) { alert("Укажите ваше имя и текст отзыва."); return; }
@@ -70,14 +72,12 @@ function addLocalReview() {
     document.getElementById("rev-text").value = "";
     drawReviews();
 
-    if (GOOGLE_SCRIPT_URL.indexOf("http") === 0) {
-        fetch(GOOGLE_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain" },
-            body: JSON.stringify(newRev)
-        });
-    }
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(newRev)
+    });
 }
 
 drawReviews();
