@@ -122,6 +122,43 @@
             color: #ffffff;
 
 
+id="book-guests" class="form-input" placeholder="Количество гостей (например, 2)" min="1" max="20">
+                
+                <div class="messenger-buttons">
+                    <button type="button" class="btn-tg" onclick="sendToMessenger('tg')">Бронь в Telegram</button>
+                    <button type="button" class="btn-wa" onclick="sendToMessenger('wa')">Бронь в WhatsApp</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. ОТЗЫВЫ -->
+        <div id="reviews" class="content-section">
+            <h2>Отзывы гостей</h2>
+            
+            <div style="margin-bottom: 20px; background: #faf9f5; padding: 15px; border-radius: 8px; border: 1px solid rgba(29, 53, 87, 0.15);">
+                <h3 style="margin-top:0; color: #1d3557; font-size: 0.95rem; margin-bottom: 10px;">Оставить свой отзыв</h3>
+                <input type="text" id="rev-name" class="form-input" placeholder="Ваше имя">
+                <textarea id="rev-text" class="form-textarea" rows="3" placeholder="Напишите ваше мнение..."></textarea>
+                <button type="button" class="btn-navy" onclick="addLocalReview()" style="padding: 11px; font-size: 0.9rem;">Опубликовать отзыв</button>
+            </div>
+
+            <div id="reviews-list">
+                <div class="review-item">
+                    <div class="review-name">Екатерина Б. ⭐⭐⭐⭐⭐</div>
+                    <p style="margin: 5px 0 0; font-size: 0.9rem; color: #6c757d;">Очаровательное место! Луковый суп просто изумительный, а интерьер влюбляет в себя с первой минуты. Обслуживание на высшем уровне.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 MAMIE • Городское бистро в Москве
+    </footer>
+
+    <script>
+
+
 padding: 14px 8px;
             border: none; 
             border-radius: 8px; 
@@ -174,7 +211,7 @@ padding: 14px 8px;
 
     <div class="main-container">
         
-        <!-- 1. О НАС (Без изменений) -->
+        <!-- 1. О НАС -->
         <div id="about" class="content-section">
             <h2>О бистро</h2>
             
@@ -186,10 +223,10 @@ padding: 14px 8px;
 
             <p>Ресторан Mamie — это аутентичное парижское бистро, оформленное в стиле французского прованса. Гости отмечают стильный интерьер с множеством деталей, приятную музыку и свет, а также уютную атмосферу, которая располагает к расслабленному вечеру.</p>
             <p>📍 <b>Адрес:</b> Москва, Большая Никитская ул., 14<
- <b>Время работы:</b> Ежедневно с 8:00 до 00:00</p>
+            🕒 <b>Время работы:</b> Ежедневно с 8:00 до 00:00</p>
         </div>
 
-        <!-- 2. МЕНЮ (Без изменений) -->
+        <!-- 2. МЕНЮ -->
         <div id="menu" class="content-section">
             <h2>Меню Бистро</h2>
             <p style="font-size: 0.85rem; color: #6c757d; margin-bottom: 15px;">Нажмите на фото меню или приблизьте его, чтобы рассмотреть позиции и цены:</p>
@@ -201,7 +238,7 @@ padding: 14px 8px;
             </a>
         </div>
 
-        <!-- 3. БРОНИРОВАНИЕ (Восстановлено) -->
+        <!-- 3. БРОНИРОВАНИЕ -->
         <div id="booking" class="content-section">
             <h2>Забронировать столик</h2>
             <p style="color: #6c757d; font-size: 0.9rem; margin-bottom: 15px;">Заполните данные и выберите мессенджер — откроется чат с готовым сообщением для брони:</p>
@@ -213,38 +250,4 @@ padding: 14px 8px;
                     <input type="date" id="book-date" class="form-input">
                     <input type="time" id="book-time" class="form-input">
                 </div>
-Статьи, новости и видео от популярных блогеров и СМИ | Будь в теме — будь в Дзене
-Статьи, новости и видео от популярных блогеров и СМИ | Будь в теме — будь в Дзене
-dzen.ru
-
-
-<input type="number" id="book-guests" class="form-input" placeholder="Количество гостей (например, 2)" min="1" max="20">
-                
-                <div class="messenger-buttons">
-                    <button type="button" class="btn-tg" onclick="sendToMessenger('tg')">Бронь в Telegram</button>
-                    <button type="button" class="btn-wa" onclick="sendToMessenger('wa')">Бронь в WhatsApp</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 4. ОТЗЫВЫ (Восстановлено) -->
-        <div id="reviews" class="content-section">
-            <h2>Отзывы гостей</h2>
-            
-            <div style="margin-bottom: 20px; background: #faf9f5; padding: 15px; border-radius: 8px; border: 1px solid rgba(29, 53, 87, 0.15);">
-                <h3 style="margin-top:0; color: #1d3557; font-size: 0.95rem; margin-bottom: 10px;">Оставить свой отзыв</h3>
-                <input type="text" id="rev-name" class="form-input" placeholder="Ваше имя">
-                <textarea id="rev-text" class="form-textarea" rows="3" placeholder="Напишите ваше мнение..."></textarea>
-                <button type="button" class="btn-navy" onclick="addLocalReview()" style="padding: 11px; font-size: 0.9rem;">Опубликовать отзыв</button>
-            </div>
-
-            <div id="reviews-list">
-                <div class="review-item">
-                    <div class="review-name">Екатерина Б. ⭐⭐⭐⭐⭐</div>
-                    <p style="margin: 5px 0 0; font-size: 0.9rem; color: #6c757d;">Очаровательное место! Луковый суп просто изумительный, а интерьер влюбляет в себя с первой минуты. Обслуживание на высшем уровне.</p>
-                </div>
-
-
-
-
-
+                <input type="number"
