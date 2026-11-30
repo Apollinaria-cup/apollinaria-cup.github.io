@@ -55,12 +55,9 @@ function loadCloudReviews() {
             }
         })
         .catch(function() {});
-Google
-Google
-www.google.com
+}
 
-
-addLocalReview() {
+function addLocalReview() {
     var name = document.getElementById("rev-name").value.trim();
     var stars = document.getElementById("rev-rating").value;
     var text = document.getElementById("rev-text").value.trim();
